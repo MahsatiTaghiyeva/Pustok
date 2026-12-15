@@ -1,0 +1,296 @@
+﻿@model PustokMvcApp.ViewModels.HomeVm
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- =================================
+     Hero Area
+===================================== -->
+<section class="hero-area hero-slider-1">
+
+    @if (Model.Sliders != null && Model.Sliders.Any())
+    {
+        <div class="sb-slick-slider"
+             data-slick-setting='{
+                 "autoplay": true,
+                 "fade": true,
+                 "autoplaySpeed": 3000,
+                 "speed": 1000,
+                 "slidesToShow": 1,
+                 "dots": true,
+                 "arrows": true
+             }'>
+@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)        </div>
+    }
+    else
+    {
+        <div class="container">
+            <p>No slides are currently available.</p>
+        </div>
+    }
+
+</section>
+
+
+<!-- =================================
+     Home Features Section
+===================================== -->
+<section class="mb--30">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-xl-3 col-md-6 mt--30">
+                <div class="feature-box h-100">
+                    <div class="icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="text">
+                        <h5>Free Shipping Item</h5>
+                        <p>Orders over $500</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mt--30">
+                <div class="feature-box h-100">
+                    <div class="icon">
+                        <i class="fas fa-redo-alt"></i>
+                    </div>
+                    <div class="text">
+                        <h5>Money Back Guarantee</h5>
+                        <p>100% money back</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mt--30">
+                <div class="feature-box h-100">
+                    <div class="icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="text">
+                        <h5>Cash On Delivery</h5>
+                        <p>Easy payment options</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mt--30">
+                <div class="feature-box h-100">
+                    <div class="icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="text">
+                        <h5>Help & Support</h5>
+                        <p>Call us for assistance</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================================
+     Promotion Section One
+===================================== -->
+<section class="section-margin">
+    <h2 class="sr-only">Promotion Section</h2>
+
+    <div class="container">
+        <div class="row space-db--30">
+
+            <div class="col-lg-6 col-md-6 mb--30">
+                <a href="#" class="promo-image promo-overlay">
+                    <img src="~/assets/image/bg-images/promo-banner-with-text.jpg"
+                         alt="Book promotion" />
+                </a>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb--30">
+                <a href="#" class="promo-image promo-overlay">
+                    <img src="~/assets/image/bg-images/promo-banner-with-text-2.jpg"
+                         alt="Special book offers" />
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================================
+     Home Slider Tab
+===================================== -->
+<section class="section-padding">
+    <h2 class="sr-only">Home Tab Slider Section</h2>
+
+    <div class="container">
+
+        <div class="sb-custom-tab">
+
+            <!-- Tab Navigation -->
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       id="featured-tab"
+                       data-bs-toggle="tab"
+                       href="#featured"
+                       role="tab"
+                       aria-controls="featured"
+                       aria-selected="true">
+                        Featured Products
+                    </a>
+                    <span class="arrow-icon"></span>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       id="new-arrivals-tab"
+                       data-bs-toggle="tab"
+                       href="#new-arrivals"
+                       role="tab"
+                       aria-controls="new-arrivals"
+                       aria-selected="false">
+                        New Arrivals
+                    </a>
+                    <span class="arrow-icon"></span>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       id="offers-tab"
+                       data-bs-toggle="tab"
+                       href="#offers"
+                       role="tab"
+                       aria-controls="offers"
+                       aria-selected="false">
+                        Special Offers
+                    </a>
+                    <span class="arrow-icon"></span>
+                </li>
+
+            </ul>
+
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="myTabContent">
+
+                <!-- Featured Books -->
+                <div class="tab-pane show active"
+                     id="featured"
+                     role="tabpanel"
+                     aria-labelledby="featured-tab">
+
+                    <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
+                         data-slick-setting='{
+                            "autoplay": true,
+                            "autoplaySpeed": 8000,
+                            "slidesToShow": 5,
+                            "rows": 2,
+                            "dots": true
+                         }'
+                         data-slick-responsive='[
+                            {"breakpoint":1200,"settings":{"slidesToShow":3}},
+                            {"breakpoint":768,"settings":{"slidesToShow":2}},
+                            {"breakpoint":480,"settings":{"slidesToShow":1}}
+                         ]'>
+
+                        @if (Model.FeaturedBooks != null && Model.FeaturedBooks.Any())
+                        {
+@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+
+                    </div>
+                </div>
+
+
+                <!-- New Arrivals -->
+                <div class="tab-pane"
+                     id="new-arrivals"
+                     role="tabpanel"
+                     aria-labelledby="new-arrivals-tab">
+
+                    <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
+                         data-slick-setting='{
+                            "autoplay": true,
+                            "autoplaySpeed": 8000,
+                            "slidesToShow": 5,
+                            "rows": 2,
+                            "dots": true
+                         }'>
+
+                        @if (Model.NewBooks != null && Model.NewBooks.Any())
+                        {
+@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+
+                    </div>
+                </div>
+
+
+                <!-- Special Offers -->
+                <div class="tab-pane"
+                     id="offers"
+                     role="tabpanel"
+                     aria-labelledby="offers-tab">
+
+                    <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
+                         data-slick-setting='{
+                            "autoplay": true,
+                            "autoplaySpeed": 8000,
+                            "slidesToShow": 5,
+                            "rows": 2,
+                            "dots": true
+                         }'>
+
+                        @if (Model.DiscountedBooks != null && Model.DiscountedBooks.Any())
+                        {
+                            @await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =================================
+     Deal Of The Day
+===================================== -->
+<section class="section-margin">
+
+    <div class="container-fluid">
+
+        <div class="promo-section-heading">
+            <h2>Deal of the day - Special Offers</h2>
+        </div>
+
+        <div class="product-slider with-countdown slider-border-single-row sb-slick-slider"
+             data-slick-setting='{
+                "autoplay": true,
+                "autoplaySpeed": 8000,
+                "slidesToShow": 6,
+                "dots": true
+             }'
+             data-slick-responsive='[
+                {"breakpoint":1400,"settings":{"slidesToShow":4}},
+                {"breakpoint":992,"settings":{"slidesToShow":3}},
+                {"breakpoint":768,"settings":{"slidesToShow":2}},
+                {"breakpoint":490,"settings":{"slidesToShow":1}}
+             ]'>
+
+            @if (Model.DiscountedBooks != null && Model.DiscountedBooks.Any())
+            {
+@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)            }
+
+        </div>
+    </div>
+</section>
+
+@if (Model?.FeaturedBooks != null)
+{
+@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)}

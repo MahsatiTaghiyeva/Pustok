@@ -1,0 +1,21 @@
+@model PustokMvcApp.Models.Book
+
+<div class="modal fade" id="bookModal-@Model.Id" tabindex="-1" aria-labelledby="bookModalLabel-@Model.Id" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bookModalLabel-@Model.Id">@Model.Name</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (!string.IsNullOrEmpty(Model.MainImageUrl))
+                {
+                    <img src="@Model.MainImageUrl" alt="@Model.Name" class="img-fluid mb-3" />
+                }
+                <p>@Model.Description</p>
+                <p>By @(Model.Author?.FullName ?? "Unknown Author")</p>
+                <p>@Model.Price.ToString("0.00")</p>
+            </div>
+        </div>
+    </div>
+</div>

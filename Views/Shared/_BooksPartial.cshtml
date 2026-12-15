@@ -1,0 +1,47 @@
+@model List<Book>
+@foreach (var book in Model)
+                {
+                    <div class="single-slide">
+
+                        <div class="product-card">
+
+                            <div class="product-header">
+
+                                <a href="#" class="author">
+                                    @(book.Author?.FullName ?? "Unknown Author")
+                                </a>
+
+                                <h3>
+                                    <a href="#">@book.Name</a>
+                                </h3>
+
+                            </div>
+
+                            <div class="product-card--body">
+
+                                <div class="card-image">
+
+                                    @if (!string.IsNullOrEmpty(book.MainImageUrl))
+                                    {
+                                        <img src="@book.MainImageUrl"
+                                             alt="@book.Name" />
+                                    }
+
+                                </div>
+
+                                <div class="price-block">
+
+                                    <span class="price">
+                                        @book.DiscountPrice.ToString("0.00")
+                                    </span>
+
+                                    <del class="price-old">
+                                        @book.Price.ToString("0.00")
+                                    </del>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                }
