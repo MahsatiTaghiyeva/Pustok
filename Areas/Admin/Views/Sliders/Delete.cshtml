@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Slider
+<h1>Delete slider</h1><p>Delete “@Model.Title”?</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Confirm delete</button> <a asp-action="Index">Cancel</a></form>

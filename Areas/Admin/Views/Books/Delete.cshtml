@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Book
+<h1>Delete book</h1><p>Delete “@Model.Name”?</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Confirm delete</button> <a asp-action="Index">Cancel</a></form>

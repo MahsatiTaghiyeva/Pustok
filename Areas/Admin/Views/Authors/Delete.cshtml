@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Author
+<h1>Delete author</h1><p>Delete @Model.FullName? Books are protected and must be reassigned first (@Model.Books.Count linked).</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Confirm delete</button> <a asp-action="Index">Cancel</a></form>

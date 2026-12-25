@@ -1,0 +1,2 @@
+@model IEnumerable<PustokMvcApp.Models.Author>
+<h1>Authors</h1><a class="btn btn-primary mb-3" asp-action="Create">Add author</a><table class="table"><thead><tr><th>Name</th><th>Books</th><th>Actions</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.FullName</td><td>@x.Books.Count</td><td><a asp-action="Details" asp-route-id="@x.Id">Details</a> | <a asp-action="Edit" asp-route-id="@x.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@x.Id">Delete</a></td></tr>}</tbody></table>

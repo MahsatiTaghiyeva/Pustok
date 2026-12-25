@@ -1,5 +1,16 @@
 @model PustokMvcApp.Models.Book
-
+@inject PustokMvcApp.Services.PriceFormatter PriceFormatter
+@{
+    var discounted = Model.DiscountPrice > 0 && Model.DiscountPrice < Model.Price;
+    var relatedMainImage = Model.BookImages?.FirstOrDefault(image => image.IsMain && !image.ImageUrl.Contains("book-placeholder.svg", StringComparison.OrdinalIgnoreCase))?.ImageUrl;
+    var relatedImage = relatedMainImage
+        ?? Model.BookImages?.FirstOrDefault(image => !image.ImageUrl.Contains("book-placeholder.svg", StringComparison.OrdinalIgnoreCase))?.ImageUrl;
+    var imagePath = !string.IsNullOrWhiteSpace(Model.MainImageUrl)
+        && !Model.MainImageUrl.Contains("book-placeholder.svg", StringComparison.OrdinalIgnoreCase)
+        ? Model.MainImageUrl
+        : relatedImage;
+    var imageUrl = Url.Content(imagePath ?? "~/images/book-placeholder.svg");
+}
 <div class="modal fade" id="bookModal-@Model.Id" tabindex="-1" aria-labelledby="bookModalLabel-@Model.Id" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -8,13 +19,11 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                @if (!string.IsNullOrEmpty(Model.MainImageUrl))
-                {
-                    <img src="@Model.MainImageUrl" alt="@Model.Name" class="img-fluid mb-3" />
-                }
+                <img src="@imageUrl" alt="@Model.Name" class="img-fluid mb-3" />
+                <p>By @(Model.Author?.FullName ?? "Unknown author")</p>
                 <p>@Model.Description</p>
-                <p>By @(Model.Author?.FullName ?? "Unknown Author")</p>
-                <p>@Model.Price.ToString("0.00")</p>
+                <p>@PriceFormatter.Format(discounted ? Model.DiscountPrice : Model.Price)</p>
+                <a class="btn btn-outlined--primary" asp-controller="Home" asp-action="BookDetail" asp-route-id="@Model.Id">Full details</a>
             </div>
         </div>
     </div>

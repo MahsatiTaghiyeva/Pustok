@@ -1,0 +1,17 @@
+@model PustokMvcApp.ViewModels.BookDetailVm
+@{ ViewData["Title"] = Model.Book.Name; var book = Model.Book; }
+<section class="section-padding"><div class="container">
+ <a asp-action="Index">&larr; Back to books</a>
+ <div class="row mt-4"><div class="col-md-5"><img class="img-fluid" src="@(string.IsNullOrWhiteSpace(book.MainImageUrl) ? "/images/book-placeholder.svg" : book.MainImageUrl)" alt="@book.Name" />
+  @foreach (var image in book.BookImages.Where(x => !x.IsMain)) { <img class="img-thumbnail m-2" style="max-width:100px" src="@image.ImageUrl" alt="@book.Name" /> }
+ </div><div class="col-md-7"><h1>@book.Name</h1><p>By @(book.Author?.FullName ?? "Unknown author")</p><p>Code: @book.Code</p><p>@book.Description</p>
+  @if (Model.HasDiscount) { <p><strong>@book.DiscountPrice.ToString("0.00") @Model.Currency</strong> <del>@book.Price.ToString("0.00") @Model.Currency</del></p> } else { <p><strong>@book.Price.ToString("0.00") @Model.Currency</strong></p> }
+  <p>@(book.InStock ? "In stock" : "Out of stock")</p><p>Tags: @(book.BookTags.Count == 0 ? "None" : string.Join(", ", book.BookTags.Select(x => x.Name)))</p>
+ </div></div>
+ <section class="mt-5"><h2>Comments</h2>
+  @if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+  @if (Model.Comments.Count == 0) { <p>No comments yet.</p> }
+  @foreach (var comment in Model.Comments) { <article class="border rounded p-3 mb-2"><strong>@(comment.User?.UserName ?? "Reader")</strong> <small>@comment.CreatedAt.ToLocalTime().ToString("g")</small><p>@comment.Content</p>@if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || comment.UserId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)) { <form asp-action="DeleteComment" method="post"><input type="hidden" name="id" value="@comment.Id"/><button class="btn btn-sm btn-outline-danger">Delete</button></form> }</article> }
+  @if (User.Identity?.IsAuthenticated == true) { <form asp-action="AddComment" method="post"><input type="hidden" name="bookId" value="@book.Id"/><label for="commentContent">Add a comment</label><textarea id="commentContent" class="form-control" name="content" minlength="2" maxlength="2000" required></textarea><button class="btn btn-primary mt-2">Post comment</button></form> } else { <p><a asp-controller="Account" asp-action="Login">Log in</a> to leave a comment.</p> }
+ </section>
+</div></section>

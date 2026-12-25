@@ -1,0 +1,2 @@
+@model IEnumerable<PustokMvcApp.Models.BookComment>
+<h1>Comments</h1><table class="table"><thead><tr><th>Book</th><th>User</th><th>Comment</th><th>Date</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Book?.Name</td><td>@x.User?.UserName</td><td>@x.Content</td><td>@x.CreatedAt.ToLocalTime().ToString("g")</td><td><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@x.Id"/><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>}</tbody></table>

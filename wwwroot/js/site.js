@@ -1,4 +1,22 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+(function ($) {
+    if (!$ || !$.fn || !$.fn.slick) return;
 
-// Write your JavaScript code.
+    function refreshVisibleSliders(container) {
+        $(container).find('.sb-slick-slider.slick-initialized').each(function () {
+            $(this).slick('setPosition');
+        });
+    }
+
+    $(function () {
+        // The Pustok script initializes tab carousels while inactive panes have zero width.
+        // Recalculate the carousel after Bootstrap makes the pane visible.
+        $(document).on('shown.bs.tab', '.sb-custom-tab [data-bs-toggle="tab"]', function (event) {
+            var target = event.target.getAttribute('data-bs-target') || event.target.getAttribute('href');
+            if (!target || target.charAt(0) !== '#') return;
+            var pane = document.querySelector(target);
+            if (pane) window.requestAnimationFrame(function () { refreshVisibleSliders(pane); });
+        });
+
+        window.requestAnimationFrame(function () { refreshVisibleSliders(document); });
+    });
+})(window.jQuery);

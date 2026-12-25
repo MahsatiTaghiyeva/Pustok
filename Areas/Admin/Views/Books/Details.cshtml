@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Book
+<h1>@Model.Name</h1><p>@Model.Description</p><p>By @Model.Author.FullName · @Model.Code</p><p>Price @Model.Price; discount @Model.DiscountPrice</p><p>Stock: @Model.InStock</p><p>Tags: @string.Join(", ",Model.BookTags.Select(x=>x.Name))</p><a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>

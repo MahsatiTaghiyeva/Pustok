@@ -1,0 +1,7 @@
+using Microsoft.AspNetCore.Authorization; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; using PustokMvcApp.Data;
+namespace PustokMvcApp.Areas.Admin.Controllers;
+[Area("Admin"), Authorize(Roles="Admin")] public sealed class DashboardController(AppDbContext db) : Controller
+{
+ public async Task<IActionResult> Index() => View(new DashboardVm { Books=await db.Books.CountAsync(), Authors=await db.Authors.CountAsync(), Tags=await db.BookTags.CountAsync(), Sliders=await db.Sliders.CountAsync(), Users=await db.Users.CountAsync(), Comments=await db.BookComments.CountAsync(), Featured=await db.Books.CountAsync(x=>x.IsFeatured), New=await db.Books.CountAsync(x=>x.IsNew), Discounted=await db.Books.CountAsync(x=>x.DiscountPrice>0 && x.DiscountPrice<x.Price), RecentBooks=await db.Books.AsNoTracking().Include(x=>x.Author).OrderByDescending(x=>x.CreatedAt).Take(5).ToListAsync(), RecentComments=await db.BookComments.AsNoTracking().Include(x=>x.Book).Include(x=>x.User).OrderByDescending(x=>x.CreatedAt).Take(5).ToListAsync() });
+}
+public sealed class DashboardVm { public int Books{get;set;} public int Authors{get;set;} public int Tags{get;set;} public int Sliders{get;set;} public int Users{get;set;} public int Comments{get;set;} public int Featured{get;set;} public int New{get;set;} public int Discounted{get;set;} public List<PustokMvcApp.Models.Book> RecentBooks{get;set;}=[]; public List<PustokMvcApp.Models.BookComment> RecentComments{get;set;}=[]; }

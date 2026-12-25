@@ -9,6 +9,8 @@
 ===================================== -->
 <section class="hero-area hero-slider-1">
 
+    <!-- Hero Area -->
+
     @if (Model.Sliders != null && Model.Sliders.Any())
     {
         <div class="sb-slick-slider"
@@ -16,17 +18,50 @@
                  "autoplay": true,
                  "fade": true,
                  "autoplaySpeed": 3000,
-                 "speed": 1000,
+                 "speed": 3000,
                  "slidesToShow": 1,
-                 "dots": true,
-                 "arrows": true
+                 "dots": true
              }'>
-@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)        </div>
+
+            @for (var index = 0; index < Model.Sliders.Count; index++)
+            {
+                var slider = Model.Sliders[index];
+                var backgroundClass = index % 2 == 0 ? "bg-shade-whisper" : "bg-ghost-white";
+                var imageClass = index % 2 == 0 ? "image-right" : "image-left";
+                var contentClass = index % 2 == 0 ? "content-left-side" : "content-right-side";
+                var imagePath = string.IsNullOrWhiteSpace(slider.ImageUrl)
+                    || slider.ImageUrl.Contains("book-placeholder.svg", StringComparison.OrdinalIgnoreCase)
+                    ? (index % 2 == 0 ? "~/image/bg-images/home-slider-1-ai.png" : "~/image/bg-images/home-slider-2-ai.png")
+                    : slider.ImageUrl;
+                <div class="single-slide @backgroundClass">
+                    <div class="container">
+                        <div class="home-content text-center text-sm-left position-relative">
+                            <div class="hero-partial-image @imageClass">
+                                <img src="@Url.Content(imagePath)"
+                                     alt="@slider.Title" />
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-xl-6 col-md-6 col-sm-7">
+                                    <div class="home-content-inner @contentClass text-start">
+                                        <h1>@slider.Title</h1>
+                                        <h2>@slider.Description</h2>
+                                        <a href="@Url.Content(slider.ButtonUrl)" class="btn btn-outlined--primary">
+                                            @slider.ButtonText
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
     }
-    else
+    else 
     {
         <div class="container">
-            <p>No slides are currently available.</p>
+            <p class="py-5">No slides are currently available.</p>
         </div>
     }
 
@@ -104,14 +139,14 @@
 
             <div class="col-lg-6 col-md-6 mb--30">
                 <a href="#" class="promo-image promo-overlay">
-                    <img src="~/assets/image/bg-images/promo-banner-with-text.jpg"
+                    <img src="~/image/bg-images/promo-banner-with-text.jpg"
                          alt="Book promotion" />
                 </a>
             </div>
 
             <div class="col-lg-6 col-md-6 mb--30">
                 <a href="#" class="promo-image promo-overlay">
-                    <img src="~/assets/image/bg-images/promo-banner-with-text-2.jpg"
+                    <img src="~/image/bg-images/promo-banner-with-text-2.jpg"
                          alt="Special book offers" />
                 </a>
             </div>
@@ -185,6 +220,8 @@
                      role="tabpanel"
                      aria-labelledby="featured-tab">
 
+                    @if (Model.FeaturedBooks != null && Model.FeaturedBooks.Any())
+                    {
                     <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
                          data-slick-setting='{
                             "autoplay": true,
@@ -199,11 +236,11 @@
                             {"breakpoint":480,"settings":{"slidesToShow":1}}
                          ]'>
 
-                        @if (Model.FeaturedBooks != null && Model.FeaturedBooks.Any())
-                        {
-@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+                        @await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)
 
                     </div>
+                    }
+                    else { <p class="p-4">No featured books are available right now.</p> }
                 </div>
 
 
@@ -213,6 +250,8 @@
                      role="tabpanel"
                      aria-labelledby="new-arrivals-tab">
 
+                    @if (Model.NewBooks != null && Model.NewBooks.Any())
+                    {
                     <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
                          data-slick-setting='{
                             "autoplay": true,
@@ -220,13 +259,18 @@
                             "slidesToShow": 5,
                             "rows": 2,
                             "dots": true
-                         }'>
+                         }'
+                         data-slick-responsive='[
+                            {"breakpoint":1200,"settings":{"slidesToShow":3}},
+                            {"breakpoint":768,"settings":{"slidesToShow":2}},
+                            {"breakpoint":480,"settings":{"slidesToShow":1}}
+                         ]'>
 
-                        @if (Model.NewBooks != null && Model.NewBooks.Any())
-                        {
-@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+                        @await Html.PartialAsync("_BooksPartial", Model.NewBooks)
 
                     </div>
+                    }
+                    else { <p class="p-4">No new books are available right now.</p> }
                 </div>
 
 
@@ -236,6 +280,8 @@
                      role="tabpanel"
                      aria-labelledby="offers-tab">
 
+                    @if (Model.DiscountedBooks != null && Model.DiscountedBooks.Any())
+                    {
                     <div class="product-slider multiple-row slider-border-multiple-row sb-slick-slider"
                          data-slick-setting='{
                             "autoplay": true,
@@ -243,13 +289,18 @@
                             "slidesToShow": 5,
                             "rows": 2,
                             "dots": true
-                         }'>
+                         }'
+                         data-slick-responsive='[
+                            {"breakpoint":1200,"settings":{"slidesToShow":3}},
+                            {"breakpoint":768,"settings":{"slidesToShow":2}},
+                            {"breakpoint":480,"settings":{"slidesToShow":1}}
+                         ]'>
 
-                        @if (Model.DiscountedBooks != null && Model.DiscountedBooks.Any())
-                        {
-                            @await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)                        }
+                        @await Html.PartialAsync("_BooksPartial", Model.DiscountedBooks)
 
                     </div>
+                    }
+                    else { <p class="p-4">No special offers are available right now.</p> }
                 </div>
 
             </div>
@@ -258,39 +309,15 @@
 </section>
 
 
-<!-- =================================
-     Deal Of The Day
-===================================== -->
-<section class="section-margin">
 
-    <div class="container-fluid">
 
-        <div class="promo-section-heading">
-            <h2>Deal of the day - Special Offers</h2>
-        </div>
-
-        <div class="product-slider with-countdown slider-border-single-row sb-slick-slider"
-             data-slick-setting='{
-                "autoplay": true,
-                "autoplaySpeed": 8000,
-                "slidesToShow": 6,
-                "dots": true
-             }'
-             data-slick-responsive='[
-                {"breakpoint":1400,"settings":{"slidesToShow":4}},
-                {"breakpoint":992,"settings":{"slidesToShow":3}},
-                {"breakpoint":768,"settings":{"slidesToShow":2}},
-                {"breakpoint":490,"settings":{"slidesToShow":1}}
-             ]'>
-
-            @if (Model.DiscountedBooks != null && Model.DiscountedBooks.Any())
-            {
-@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)            }
-
-        </div>
-    </div>
-</section>
-
-@if (Model?.FeaturedBooks != null)
+@{
+    var allBooks = (Model.FeaturedBooks ?? new List<Book>())
+        .Concat(Model.NewBooks ?? new List<Book>())
+        .Concat(Model.DiscountedBooks ?? new List<Book>())
+        .DistinctBy(book => book.Id);
+}
+@foreach (var book in allBooks)
 {
-@await Html.PartialAsync("_BooksPartial", Model.FeaturedBooks)}
+    @await Html.PartialAsync("_BookModal", book)
+}

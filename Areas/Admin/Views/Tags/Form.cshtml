@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.BookTag
+@{var edit=Model.Id!=Guid.Empty;}<h1>@(edit?"Edit tag":"Create tag")</h1><form asp-action="@(edit?"Edit":"Create")" asp-route-id="@Model.Id" method="post"><div asp-validation-summary="All" class="text-danger"></div><input asp-for="Id" type="hidden"/><label asp-for="Name"></label><input asp-for="Name" class="form-control mb-3"/><span asp-validation-for="Name" class="text-danger"></span><button class="btn btn-primary">Save</button></form>

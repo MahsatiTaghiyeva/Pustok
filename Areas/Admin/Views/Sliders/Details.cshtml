@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Slider
+<h1>@Model.Title</h1><p>Order @Model.Order</p><p>@Model.Description</p>@if(Model.ImageUrl is not null){<img src="@Model.ImageUrl" alt="@Model.Title" style="max-width:400px"/>}<p><a href="@Model.ButtonUrl">@Model.ButtonText</a></p><a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>

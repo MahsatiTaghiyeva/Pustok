@@ -14,15 +14,11 @@ public sealed class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(book => book.Name).IsRequired();
         builder.Property(book => book.Description).IsRequired();
         builder.Property(book => book.Code).IsRequired();
+        builder.Property(book => book.CreatedAt).HasDefaultValueSql("GETUTCDATE()");
         builder.Property(book => book.DiscountPrice).HasPrecision(18, 2);
         builder.Property(book => book.Price).HasPrecision(18, 2);
         builder.Property(book => book.MainImageUrl).IsRequired(false);
         builder.Property(book => book.HoverImageUrl).IsRequired(false);
-
-        builder.HasOne(book => book.Author)
-            .WithMany(author => author.Books)
-            .HasForeignKey(book => book.AuthorId)
-            .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasMany(book => book.BookImages)
             .WithOne(image => image.Book)

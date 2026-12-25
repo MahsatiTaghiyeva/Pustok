@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.ApplicationUser
+<h1>User details</h1><p>Username: @Model.UserName</p><p>Email: @Model.Email</p><p>Roles: @string.Join(", ",(IEnumerable<string>)ViewBag.Roles)</p><a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>

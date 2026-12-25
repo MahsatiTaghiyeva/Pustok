@@ -18,6 +18,7 @@ public sealed class AuthorConfiguration : IEntityTypeConfiguration<Author>
         builder.HasMany(author => author.Books)
             .WithOne(book => book.Author)
             .HasForeignKey(book => book.AuthorId)
-            .OnDelete(DeleteBehavior.Cascade);
+            // Preserve books when an author is removed; the FK blocks deletion until books are reassigned.
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

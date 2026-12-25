@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.ApplicationUser
+<h1>Delete user</h1><p>Delete @Model.UserName (@Model.Email)?</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Confirm delete</button></form>

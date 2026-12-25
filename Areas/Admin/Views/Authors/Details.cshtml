@@ -1,0 +1,2 @@
+@model PustokMvcApp.Models.Author
+<h1>@Model.FullName</h1>@if(Model.ImageUrl is not null){<img src="@Model.ImageUrl" alt="@Model.FullName" style="max-width:180px"/>}<p>@Model.Description</p><h2>Books</h2><ul>@foreach(var b in Model.Books){<li>@b.Name</li>}</ul><a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>

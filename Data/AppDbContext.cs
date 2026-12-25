@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using PustokMvcApp.Models;
 
 namespace PustokMvcApp.Data;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
-    : DbContext(options)
+    : IdentityDbContext<ApplicationUser>(options)
 {
     public DbSet<Book> Books { get; set; }
 
@@ -15,6 +16,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<BookImage> BookImages { get; set; }
 
     public DbSet<BookTag> BookTags { get; set; }
+    public DbSet<BookComment> BookComments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
